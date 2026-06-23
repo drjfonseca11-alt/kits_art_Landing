@@ -1,1032 +1,539 @@
-F<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arte Joven Kits</title>
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;600;800;900&display=swap');
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #fffaf0;
-      color: #111;
-      overflow-x: hidden;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    section {
-      position: relative;
-      padding: 80px 7%;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Permanent Marker', cursive;
-      line-height: 1.05;
-    }
-
-    h1 {
-      font-size: clamp(44px, 7vw, 88px);
-      margin-bottom: 25px;
-    }
-
-    h2 {
-      font-size: clamp(34px, 5vw, 58px);
-      margin-bottom: 20px;
-    }
-
-    h3 {
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    p {
-      font-size: 18px;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-
-    .highlight-orange { color: #ff5a00; }
-    .highlight-blue { color: #0066ff; }
-    .highlight-pink { color: #ff007f; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 16px 28px;
-      border-radius: 14px;
-      background: #10a83f;
-      color: white;
-      text-decoration: none;
-      font-weight: 900;
-      border: 3px solid #111;
-      box-shadow: 6px 6px 0 #111;
-      transition: 0.2s ease;
-      text-transform: uppercase;
-    }
-
-    .btn:hover {
-      transform: translateY(-4px);
-      box-shadow: 9px 9px 0 #111;
-    }
-
-    .btn.secondary {
-      background: white;
-      color: #111;
-    }
-
-    .whatsapp-fixed {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 999;
-      background: #10a83f;
-      color: white;
-      padding: 16px 22px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 900;
-      border: 3px solid #111;
-      box-shadow: 6px 6px 0 #111;
-    }
-
-    /* NAV */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 250, 240, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 3px solid #111;
-      padding: 16px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-family: 'Permanent Marker', cursive;
-      font-size: 34px;
-      line-height: 0.9;
-      position: relative;
-    }
-
-    .logo span {
-      display: inline-block;
-      background: #ffd400;
-      padding: 2px 12px;
-      transform: rotate(-3deg);
-      margin-top: 4px;
-    }
-
-    nav {
-      display: flex;
-      gap: 28px;
-      font-weight: 900;
-      font-size: 14px;
-      text-transform: uppercase;
-    }
-
-    nav a {
-      color: #111;
-      text-decoration: none;
-    }
-
-    /* MANCHAS */
-    .splash {
-      position: absolute;
-      z-index: 0;
-      pointer-events: none;
-      filter: contrast(120%);
-    }
-
-    .splash::before,
-    .splash::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      background: inherit;
-    }
-
-    .splash.big {
-      width: 260px;
-      height: 150px;
-      border-radius: 45% 55% 48% 52%;
-      transform: rotate(-18deg);
-      opacity: 0.95;
-    }
-
-    .splash.big::before {
-      width: 90px;
-      height: 90px;
-      top: -40px;
-      left: 40px;
-    }
-
-    .splash.big::after {
-      width: 55px;
-      height: 55px;
-      bottom: -25px;
-      right: 20px;
-    }
-
-    .splash.drops {
-      box-shadow:
-        30px 20px 0 -8px currentColor,
-        70px -25px 0 -12px currentColor,
-        120px 30px 0 -16px currentColor,
-        170px -10px 0 -10px currentColor,
-        210px 45px 0 -14px currentColor,
-        250px -35px 0 -18px currentColor;
-    }
-
-    .pink { background: #ff007f; color: #ff007f; }
-    .blue { background: #0066ff; color: #0066ff; }
-    .yellow { background: #ffd400; color: #ffd400; }
-    .orange { background: #ff5a00; color: #ff5a00; }
-    .black { background: #111; color: #111; }
-
-    .brush {
-      display: inline-block;
-      background: #111;
-      color: white;
-      padding: 8px 20px;
-      transform: rotate(-2deg);
-      font-weight: 900;
-    }
-
-    /* HERO */
-    .hero {
-      min-height: 92vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 50px;
-      overflow: hidden;
-    }
-
-    .hero > * {
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-text p {
-      max-width: 540px;
-      font-weight: 600;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-top: 25px;
-    }
-
-    .hero-visual {
-      position: relative;
-      background: white;
-      border: 5px solid #111;
-      border-radius: 28px;
-      padding: 28px;
-      box-shadow: 14px 14px 0 #111;
-      transform: rotate(2deg);
-    }
-
-    .kit-board {
-      min-height: 420px;
-      background:
-        linear-gradient(90deg, #eee 1px, transparent 1px),
-        linear-gradient(#eee 1px, transparent 1px);
-      background-size: 24px 24px;
-      border-radius: 20px;
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .kit-items {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      font-size: 62px;
-      z-index: 2;
-    }
-
-    .paper-note {
-      position: absolute;
-      right: 18px;
-      top: 22px;
-      background: #fff8dc;
-      border: 3px solid #111;
-      padding: 18px;
-      font-family: 'Permanent Marker', cursive;
-      font-size: 24px;
-      transform: rotate(5deg);
-      box-shadow: 4px 4px 0 #111;
-      z-index: 3;
-    }
-
-    .hero .s1 { top: 15%; left: -110px; }
-    .hero .s2 { bottom: 5%; right: -80px; }
-    .hero .s3 { top: 16%; right: 22%; }
-
-    /* PROBLEMA */
-    .problem {
-      background: white;
-      text-align: center;
-      border-top: 4px solid #111;
-      border-bottom: 4px solid #111;
-      overflow: hidden;
-    }
-
-    .problem-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      margin-top: 35px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .problem-card {
-      background: #fffaf0;
-      border: 3px solid #111;
-      border-radius: 22px;
-      padding: 28px 18px;
-      box-shadow: 6px 6px 0 #111;
-      font-weight: 900;
-    }
-
-    .problem-card .icon {
-      font-size: 44px;
-      margin-bottom: 12px;
-    }
-
-    .problem .answer {
-      margin-top: 40px;
-      display: inline-block;
-      background: #111;
-      color: white;
-      padding: 14px 28px;
-      font-weight: 900;
-      transform: rotate(-1deg);
-    }
-
-    /* COMO FUNCIONA */
-    .how {
-      background: #ffd400;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      margin-top: 35px;
-    }
-
-    .step {
-      background: white;
-      border: 4px solid #111;
-      border-radius: 26px;
-      padding: 30px;
-      box-shadow: 8px 8px 0 #111;
-    }
-
-    .step-number {
-      width: 52px;
-      height: 52px;
-      display: grid;
-      place-items: center;
-      background: #ff007f;
-      color: white;
-      border: 3px solid #111;
-      border-radius: 50%;
-      font-weight: 900;
-      margin-bottom: 15px;
-    }
-
-    /* KITS */
-    .kits {
-      background: #fffaf0;
-      overflow: hidden;
-    }
-
-    .section-title {
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .kits-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 22px;
-      margin-top: 42px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .kit-card {
-      background: white;
-      border: 3px solid #111;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 7px 7px 0 #111;
-      transition: 0.2s ease;
-    }
-
-    .kit-card:hover {
-      transform: translateY(-6px) rotate(-1deg);
-    }
-
-    .kit-img {
-      height: 150px;
-      background:
-        radial-gradient(circle at 20% 30%, #ff007f 0 15%, transparent 16%),
-        radial-gradient(circle at 80% 20%, #0066ff 0 13%, transparent 14%),
-        radial-gradient(circle at 70% 80%, #ffd400 0 18%, transparent 19%),
-        #eee;
-      display: grid;
-      place-items: center;
-      font-size: 58px;
-      border-bottom: 3px solid #111;
-    }
-
-    .kit-body {
-      padding: 22px;
-    }
-
-    .kit-body h3 {
-      font-size: 24px;
-    }
-
-    .kit-body ul {
-      margin: 16px 0 18px 18px;
-      font-size: 15px;
-      line-height: 1.5;
-    }
-
-    .level {
-      font-weight: 900;
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
-
-    .price {
-      font-size: 28px;
-      font-weight: 900;
-      margin-bottom: 16px;
-    }
-
-    .kit-card .btn {
-      width: 100%;
-      font-size: 13px;
-      padding: 12px;
-      box-shadow: 4px 4px 0 #111;
-    }
-
-    /* CONFIANZA */
-    .trust {
-      background: #111;
-      color: white;
-      overflow: hidden;
-    }
-
-    .trust-wrap {
-      display: grid;
-      grid-template-columns: 1.2fr 2fr;
-      gap: 35px;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-    }
-
-    .trust-card {
-      border: 3px solid white;
-      border-radius: 22px;
-      padding: 26px 18px;
-      text-align: center;
-      font-weight: 900;
-    }
-
-    .trust-card .big {
-      font-size: 34px;
-      color: #ffd400;
-      margin-bottom: 8px;
-    }
-
-    /* TESTIMONIOS */
-    .testimonials {
-      background: white;
-    }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      margin-top: 35px;
-    }
-
-    .testimonial {
-      background: #fffaf0;
-      border: 3px solid #111;
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: 6px 6px 0 #111;
-    }
-
-    .photo {
-      height: 160px;
-      border-radius: 18px;
-      border: 3px dashed #111;
-      background: #eee;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      margin-bottom: 18px;
-    }
-
-    .stars {
-      color: #ffb400;
-      font-size: 22px;
-      letter-spacing: 2px;
-    }
-
-    /* OFERTA */
-    .offer {
-      background: #ff007f;
-      color: white;
-      overflow: hidden;
-    }
-
-    .offer-box {
-      background: white;
-      color: #111;
-      border: 5px solid #111;
-      border-radius: 30px;
-      padding: 45px;
-      max-width: 900px;
-      margin: auto;
-      text-align: center;
-      box-shadow: 12px 12px 0 #111;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* CTA FINAL */
-    .final {
-      background: #fffaf0;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .final h2 {
-      max-width: 900px;
-      margin: 0 auto 30px;
-    }
-
-    footer {
-      background: #111;
-      color: white;
-      text-align: center;
-      padding: 30px;
-      font-weight: 900;
-    }
-
-    @media (max-width: 1100px) {
-      .kits-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .problem-grid,
-      .trust-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .hero,
-      .trust-wrap {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      header {
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 14px;
-        font-size: 12px;
-      }
-
-      section {
-        padding: 60px 5%;
-      }
-
-      .hero {
-        padding-top: 40px;
-      }
-
-      .hero-visual {
-        transform: none;
-      }
-
-      .problem-grid,
-      .kits-grid,
-      .steps,
-      .trust-grid,
-      .testimonials-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .whatsapp-fixed {
-        left: 14px;
-        right: 14px;
-        text-align: center;
-        justify-content: center;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arte Joven Kits</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#fffaf0;
+color:#111;
+overflow-x:hidden;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+section{
+padding:80px 7%;
+}
+
+h1,h2,h3{
+font-family:'Permanent Marker',cursive;
+line-height:1.1;
+}
+
+p{
+line-height:1.6;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:999;
+background:#fffaf0;
+border-bottom:3px solid #111;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 7%;
+}
+
+.logo{
+font-family:'Permanent Marker',cursive;
+font-size:30px;
+line-height:.9;
+}
+
+.logo span{
+background:#ffd400;
+padding:3px 10px;
+display:inline-block;
+transform:rotate(-3deg);
+}
+
+nav{
+display:flex;
+gap:30px;
+}
+
+nav a{
+text-decoration:none;
+font-weight:800;
+color:#111;
+}
+
+.btn{
+background:#11b23d;
+color:white;
+padding:15px 25px;
+border-radius:15px;
+border:3px solid #111;
+font-weight:900;
+text-decoration:none;
+box-shadow:5px 5px 0 #111;
+display:inline-block;
+transition:.2s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+}
+
+.whatsapp-fixed{
+position:fixed;
+bottom:20px;
+right:20px;
+z-index:999;
+}
+
+.hero{
+min-height:90vh;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:40px;
+}
+
+.hero h1{
+font-size:clamp(45px,7vw,85px);
+}
+
+.hero p{
+font-size:18px;
+margin:20px 0;
+max-width:500px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.hero-visual{
+background:white;
+border:4px solid #111;
+padding:25px;
+border-radius:25px;
+box-shadow:10px 10px 0 #111;
+position:relative;
+}
+
+.kit-board{
+min-height:350px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:55px;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.paper-note{
+position:absolute;
+right:20px;
+top:20px;
+background:#fff8dc;
+padding:15px;
+border:3px solid #111;
+font-family:'Permanent Marker';
+transform:rotate(6deg);
+}
+
+.problem{
+text-align:center;
+border-top:3px solid #111;
+border-bottom:3px solid #111;
+}
+
+.problem-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:35px;
+}
+
+.problem-card{
+padding:25px;
+border:3px solid #111;
+border-radius:20px;
+background:white;
+box-shadow:6px 6px 0 #111;
+font-weight:800;
+}
+
+.answer{
+margin-top:35px;
+display:inline-block;
+background:#111;
+color:white;
+padding:14px 25px;
+font-weight:800;
+}
+
+.how{
+background:#ffd400;
+}
+
+.steps{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+margin-top:35px;
+}
+
+.step{
+background:white;
+padding:30px;
+border:3px solid #111;
+border-radius:20px;
+box-shadow:7px 7px 0 #111;
+}
+
+.step-number{
+width:50px;
+height:50px;
+border-radius:50%;
+background:#ff007f;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:900;
+margin-bottom:15px;
+}
+
+.kits{
+background:#fffaf0;
+}
+
+.section-title{
+text-align:center;
+}
+
+.kits-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+margin-top:50px;
+}
+
+.kit-card{
+background:white;
+border:3px solid #111;
+border-radius:24px;
+overflow:hidden;
+box-shadow:8px 8px 0 #111;
+display:flex;
+flex-direction:column;
+transition:.2s;
+}
+
+.kit-card:hover{
+transform:translateY(-6px);
+}
+
+.kit-img{
+height:180px;
+background:#eee;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:60px;
+border-bottom:3px solid #111;
+}
+
+.kit-body{
+padding:24px;
+display:flex;
+flex-direction:column;
+flex:1;
+}
+
+.kit-body ul{
+padding-left:20px;
+margin:20px 0;
+line-height:1.7;
+flex-grow:1;
+}
+
+.level{
+font-weight:900;
+font-size:13px;
+margin-bottom:10px;
+}
+
+.price{
+font-size:25px;
+font-weight:900;
+margin-bottom:15px;
+}
+
+.kit-card .btn{
+margin-top:auto;
+width:100%;
+text-align:center;
+}
+
+.trust{
+background:#111;
+color:white;
+}
+
+.trust-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:35px;
+}
+
+.trust-card{
+border:3px solid white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+}
+
+.testimonials-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+margin-top:35px;
+}
+
+.testimonial{
+border:3px solid #111;
+padding:20px;
+border-radius:20px;
+background:white;
+box-shadow:6px 6px 0 #111;
+}
+
+.photo{
+height:160px;
+background:#eee;
+border:3px dashed #111;
+border-radius:18px;
+margin-bottom:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.offer{
+background:#ff007f;
+color:white;
+text-align:center;
+}
+
+.offer-box{
+background:white;
+color:#111;
+padding:40px;
+border:4px solid #111;
+border-radius:25px;
+max-width:850px;
+margin:auto;
+box-shadow:10px 10px 0 #111;
+}
+
+.final{
+text-align:center;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:25px;
+font-weight:800;
+}
+
+@media(max-width:900px){
+.hero{
+grid-template-columns:1fr;
+}
+
+nav{
+display:none;
+}
+}
+</style>
 </head>
 
 <body>
 
-  <a class="whatsapp-fixed" href="https://wa.me/573015312268" target="_blank">
-    🟢 Pedir por WhatsApp
-  </a>
+<a class="btn whatsapp-fixed" href="https://wa.me/573015312268">🟢 Pedir por WhatsApp</a>
 
-  <header>
-    <div class="logo">
-      ARTE<br>JOVEN<br><span>KITS</span>
-    </div>
+<header>
+<div class="logo">ARTE<br>JOVEN<br><span>KITS</span></div>
 
-    <nav>
-      <a href="#inicio">Inicio</a>
-      <a href="#kits">Kits</a>
-      <a href="#como-funciona">¿Cómo funciona?</a>
-      <a href="#testimonios">Testimonios</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#kits">Kits</a>
+<a href="#como">¿Cómo funciona?</a>
+<a href="#testimonios">Testimonios</a>
+<a href="#contacto">Contacto</a>
+</nav>
 
-    <a class="btn" href="https://wa.me/573015312268" target="_blank">WhatsApp</a>
-  </header>
+<a class="btn" href="https://wa.me/573015312268">WHATSAPP</a>
+</header>
 
-  <!-- HERO -->
-  <section class="hero" id="inicio">
-    <div class="splash big drops yellow s1"></div>
-    <div class="splash big drops blue s2"></div>
-    <div class="splash big drops pink s3"></div>
+<section class="hero" id="inicio">
+<div>
+<h1>No compres materiales al azar. Compra el kit exacto para crear.</h1>
+<p>En Arte Joven armamos los materiales ideales para dibujo, pintura, escultura y manga, probados por artistas reales.</p>
 
-    <div class="hero-text">
-      <h1>
-        No compres materiales al azar.
-        <span class="highlight-orange">Compra</span>
-        el kit exacto
-        <span class="highlight-blue">para crear.</span>
-      </h1>
-
-      <p>
-        En Arte Joven armamos los materiales ideales para dibujo, pintura,
-        escultura y manga, probados por artistas reales.
-      </p>
-
-      <div class="hero-buttons">
-        <a class="btn" href="https://wa.me/573015312268?text=Hola,%20quiero%20comprar%20un%20kit%20de%20arte" target="_blank">
-          🟢 Comprar ahora
-        </a>
-
-        <a class="btn secondary" href="#kits">
-          Ver kits →
-        </a>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="paper-note">¡Listo para crear!</div>
-      <div class="kit-board">
-        <div class="kit-items">
-          <span>✏️</span>
-          <span>🎨</span>
-          <span>🖌️</span>
-          <span>📒</span>
-          <span>🧽</span>
-          <span>🗿</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROBLEMA -->
-  <section class="problem">
-    <h2>¿Te ha pasado esto?</h2>
-
-    <div class="problem-grid">
-      <div class="problem-card">
-        <div class="icon">✏️❌</div>
-        Compraste materiales que no servían
-      </div>
-
-      <div class="problem-card">
-        <div class="icon">💸❌</div>
-        Gastaste de más
-      </div>
-
-      <div class="problem-card">
-        <div class="icon">❓❌</div>
-        No sabías qué elegir
-      </div>
-
-      <div class="problem-card">
-        <div class="icon">😟❌</div>
-        Terminaste frustrado
-      </div>
-    </div>
-
-    <div class="answer">
-      Nosotros ya hicimos ese trabajo por ti.
-    </div>
-  </section>
-
-  <!-- CÓMO FUNCIONA -->
-  <section class="how" id="como-funciona">
-    <h2>¿Cómo funciona?</h2>
-    <p>
-      Te guiamos para que compres el kit correcto según edad, nivel y objetivo artístico.
-    </p>
-
-    <div class="steps">
-      <div class="step">
-        <div class="step-number">1</div>
-        <h3>Elige tu área</h3>
-        <p>Dibujo, pintura, escultura, manga o pirograbado.</p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">2</div>
-        <h3>Te recomendamos</h3>
-        <p>Te ayudamos por WhatsApp a elegir el kit adecuado.</p>
-      </div>
-
-      <div class="step">
-        <div class="step-number">3</div>
-        <h3>Empiezas a crear</h3>
-        <p>Recibes materiales listos para iniciar tu proyecto.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- KITS -->
-  <section class="kits" id="kits">
-    <div class="splash big drops pink" style="top:40px; left:-120px;"></div>
-    <div class="splash big drops orange" style="bottom:60px; right:-110px;"></div>
-
-    <div class="section-title">
-      <span class="brush">Kits listos para empezar</span>
-      <h2>Elige tu kit creativo</h2>
-      <p>Materiales pensados para aprender, practicar y crear sin perder dinero comprando al azar.</p>
-    </div>
-
-    <div class="kits-grid">
-
-  <div class="kits-grid">
-
-  <!-- KIT DIBUJO -->
-  <div class="kit-card">
-    <div class="kit-img">✏️</div>
-    <div class="kit-body">
-      <h3 class="highlight-blue">Dibujo Realista Starter</h3>
-      <p>Para empezar a dibujar con estructura, técnica y guía profesional.</p>
-      <ul>
-        <li>Lápices de dibujo</li>
-        <li>Borrador</li>
-        <li>Difumino</li>
-        <li>Sketchbook</li>
-        <li>Portafolio con guía de dibujo</li>
-        <li>Clase personalizada opcional por 30 USD</li>
-      </ul>
-      <div class="level">NIVEL: INICIAL</div>
-      <div style="text-decoration: line-through; opacity: .6;">$180.000 COP</div>
-      <div class="price highlight-blue">$148.000 COP / 45 USD</div>
-      <a class="btn" href="https://wa.me/573015312268?text=Hola,%20quiero%20el%20Kit%20Dibujo%20Realista%20Starter" target="_blank">
-        Pedir por WhatsApp
-      </a>
-    </div>
-  </div>
-
-  <!-- KIT PINTURA -->
-  <div class="kit-card">
-    <div class="kit-img">🎨</div>
-    <div class="kit-body">
-      <h3 class="highlight-orange">Pintura Acrílica Base</h3>
-      <p>Ideal para empezar a pintar sobre lienzo con materiales completos.</p>
-      <ul>
-        <li>Acrílicos</li>
-        <li>Pinceles</li>
-        <li>Paleta</li>
-        <li>Vaso</li>
-        <li>Toalla</li>
-        <li>3 lienzos de 35x50 cm</li>
-      </ul>
-      <div class="level">NIVEL: INICIAL</div>
-      <div style="text-decoration: line-through; opacity: .6;">$290.000 COP</div>
-      <div class="price highlight-orange">$240.000 COP / 70 USD</div>
-      <a class="btn" href="https://wa.me/573015312268?text=Hola,%20quiero%20el%20Kit%20Pintura%20Acrílica%20Base" target="_blank">
-        Pedir por WhatsApp
-      </a>
-    </div>
-  </div>
-
-  <!-- KIT PIROGRABADO -->
-  <div class="kit-card">
-    <div class="kit-img">🔥</div>
-    <div class="kit-body">
-      <h3 class="highlight-pink">Kit Pirograbado</h3>
-      <p>Explora textura, madera y fuego creativo con herramientas completas.</p>
-      <ul>
-        <li>Máquina de pirograbado</li>
-        <li>3 puntas intercambiables</li>
-        <li>Base de madera</li>
-        <li>Diseño guía</li>
-        <li>Lija</li>
-        <li>Guía para su uso</li>
-      </ul>
-      <div class="level">NIVEL: INICIAL / MEDIO</div>
-      <div style="text-decoration: line-through; opacity: .6;">$320.000 COP</div>
-      <div class="price highlight-pink">$270.000 COP / 80 USD</div>
-      <a class="btn" href="https://wa.me/573015312268?text=Hola,%20quiero%20el%20Kit%20Pirograbado" target="_blank">
-        Pedir por WhatsApp
-      </a>
-    </div>
-  </div>
-
-  <!-- KIT ESCULTURA -->
-  <div class="kit-card">
-    <div class="kit-img">🗿</div>
-    <div class="kit-body">
-      <h3 style="color:#6b2cff;">Escultura Inicial</h3>
-      <p>Para modelar volumen, forma y personajes desde cero.</p>
-      <ul>
-        <li>2 arcillas</li>
-        <li>2 plasticeras</li>
-        <li>2 porcelanas frías</li>
-        <li>Herramientas básicas</li>
-        <li>Guía inicial</li>
-      </ul>
-      <div class="level">NIVEL: INICIAL</div>
-      <div style="text-decoration: line-through; opacity: .6;">$220.000 COP</div>
-      <div class="price" style="color:#6b2cff;">$180.000 COP / 55 USD</div>
-      <a class="btn" href="https://wa.me/573015312268?text=Hola,%20quiero%20el%20Kit%20Escultura%20Inicial" target="_blank">
-        Pedir por WhatsApp
-      </a>
-    </div>
-  </div>
-
-  <!-- KIT MANGA -->
-  <div class="kit-card">
-    <div class="kit-img">📖</div>
-    <div class="kit-body">
-      <h3 class="highlight-pink">Kit Manga Pro</h3>
-      <p>Para dibujar personajes, expresiones y escenas estilo manga.</p>
-      <ul>
-        <li>Marcadores</li>
-        <li>Lápices</li>
-        <li>Rapidógrafo</li>
-        <li>Sketchbook</li>
-        <li>Guía para el aprendizaje</li>
-      </ul>
-      <div class="level">NIVEL: INICIAL / MEDIO</div>
-      <div style="text-decoration: line-through; opacity: .6;">$180.000 COP</div>
-      <div class="price highlight-pink">$140.000 COP</div>
-      <a class="btn" href="https://wa.me/573015312268?text=Hola,%20quiero%20el%20Kit%20Manga%20Pro" target="_blank">
-        Pedir por WhatsApp
-      </a>
-    </div>
-  </div>
-
+<div class="hero-buttons">
+<a class="btn" href="#">Comprar ahora</a>
+<a class="btn" style="background:white;color:#111;" href="#kits">Ver kits</a>
+</div>
 </div>
 
-      <div class="kit-card">
-        <div class="kit-img">🔥</div>
-        <div class="kit-body">
-          <h3 class="highlight-pink">Kit Pirograbado</h3>
-          <p>Para explorar textura, madera y fuego creativo con seguridad.</p>
-          <ul>
-            <li>Base de madera</li>
-            <li>Diseño guía</li>
-            <li>Lija</li>
-            <li>Material de acabado</li>
-          </ul>
-          <div class="level">NIVEL: INICIAL / MEDIO</div>
-          <div class="price highlight-pink">$XX.000</div>
-          <a class="btn" href="https://wa.me/573015312268?text=Hola,%20quiero%20el%20Kit%20Pirograbado" target="_blank">Pedir por WhatsApp</a>
-        </div>
-      </div>
+<div class="hero-visual">
+<div class="paper-note">¡Listo para crear!</div>
+<div class="kit-board">✏️ 🎨 🖌️ 📒 🗿</div>
+</div>
+</section>
 
-      <div class="kit-card">
-        <div class="kit-img">🗿</div>
-        <div class="kit-body">
-          <h3 style="color:#6b2cff;">Escultura Inicial</h3>
-          <p>Para crear volumen, forma y personajes desde cero.</p>
-          <ul>
-            <li>Arcilla o porcelana fría</li>
-            <li>Herramientas básicas</li>
-            <li>Base de trabajo</li>
-            <li>Guía inicial</li>
-          </ul>
-          <div class="level">NIVEL: INICIAL</div>
-          <div class="price" style="color:#6b2cff;">$XX.000</div>
-          <a class="btn" href="https://wa.me/573015312268?text=Hola,%20quiero%20el%20Kit%20Escultura%20Inicial" target="_blank">Pedir por WhatsApp</a>
-        </div>
-      </div>
+<section class="problem">
+<h2>¿Te ha pasado esto?</h2>
+<div class="problem-grid">
+<div class="problem-card">Compraste materiales que no servían</div>
+<div class="problem-card">Gastaste de más</div>
+<div class="problem-card">No sabías qué elegir</div>
+<div class="problem-card">Terminaste frustrado</div>
+</div>
+<div class="answer">Nosotros ya hicimos ese trabajo por ti.</div>
+</section>
 
-      <div class="kit-card">
-        <div class="kit-img">📖</div>
-        <div class="kit-body">
-          <h3 class="highlight-pink">Kit Manga Pro</h3>
-          <p>Para dibujar personajes, expresiones y escenas estilo manga.</p>
-          <ul>
-            <li>Marcadores</li>
-            <li>Lápices</li>
-            <li>Rapidógrafo</li>
-            <li>Sketchbook</li>
-          </ul>
-          <div class="level">NIVEL: INICIAL / MEDIO</div>
-          <div class="price highlight-pink">$XX.000</div>
-          <a class="btn" href="https://wa.me/573015312268?text=Hola,%20quiero%20el%20Kit%20Manga%20Pro" target="_blank">Pedir por WhatsApp</a>
-        </div>
-      </div>
+<section class="how" id="como">
+<h2>¿Cómo funciona?</h2>
+<div class="steps">
+<div class="step"><div class="step-number">1</div>Elige tu área</div>
+<div class="step"><div class="step-number">2</div>Te recomendamos</div>
+<div class="step"><div class="step-number">3</div>Empieza a crear</div>
+</div>
+</section>
 
-    </div>
-  </section>
+<section class="kits" id="kits">
+<div class="section-title">
+<h2>Elige tu kit creativo</h2>
+<p>Materiales pensados para aprender, practicar y crear sin perder dinero comprando al azar.</p>
+</div>
 
-  <!-- CONFIANZA -->
-  <section class="trust">
-    <div class="splash big drops blue" style="right:-120px; top:20px;"></div>
+<div class="kits-grid">
 
-    <div class="trust-wrap">
-      <div>
-        <h2>
-          Los mismos materiales que usamos para
-          <span style="color:#ffd400;">formar artistas</span>
-        </h2>
-        <p>
-          No vendemos útiles al azar. Recomendamos materiales probados en clases reales,
-          con estudiantes reales y procesos artísticos reales.
-        </p>
-      </div>
+<div class="kit-card">
+<div class="kit-img">✏️</div>
+<div class="kit-body">
+<h3>Dibujo Realista Starter</h3>
+<ul>
+<li>Lápices</li>
+<li>Borrador</li>
+<li>Difumino</li>
+<li>Sketchbook</li>
+<li>Portafolio con guía</li>
+<li>Clase opcional +30USD</li>
+</ul>
+<div class="level">NIVEL: INICIAL</div>
+<div style="text-decoration:line-through;opacity:.6;">$180.000 COP</div>
+<div class="price">$148.000 COP / 45 USD</div>
+<a class="btn" href="#">Pedir por WhatsApp</a>
+</div>
+</div>
 
-      <div class="trust-grid">
-        <div class="trust-card">
-          <div class="big">+200</div>
-          Artistas formados
-        </div>
+<div class="kit-card">
+<div class="kit-img">🎨</div>
+<div class="kit-body">
+<h3>Pintura Acrílica Base</h3>
+<ul>
+<li>Acrílicos</li>
+<li>Pinceles</li>
+<li>Paleta</li>
+<li>Vaso</li>
+<li>Toalla</li>
+<li>3 lienzos 35x50</li>
+</ul>
+<div class="level">NIVEL: INICIAL</div>
+<div style="text-decoration:line-through;opacity:.6;">$290.000 COP</div>
+<div class="price">$240.000 COP / 70 USD</div>
+<a class="btn" href="#">Pedir por WhatsApp</a>
+</div>
+</div>
 
-        <div class="trust-card">
-          <div class="big">8 años</div>
-          Enseñando
-        </div>
+<div class="kit-card">
+<div class="kit-img">🔥</div>
+<div class="kit-body">
+<h3>Kit Pirograbado</h3>
+<ul>
+<li>Máquina de pirograbado</li>
+<li>3 puntas</li>
+<li>Base de madera</li>
+<li>Diseño guía</li>
+<li>Lija</li>
+<li>Guía de uso</li>
+</ul>
+<div class="level">NIVEL: INICIAL / MEDIO</div>
+<div style="text-decoration:line-through;opacity:.6;">$320.000 COP</div>
+<div class="price">$270.000 COP / 80 USD</div>
+<a class="btn" href="#">Pedir por WhatsApp</a>
+</div>
+</div>
 
-        <div class="trust-card">
-          <div class="big">✓</div>
-          Método propio
-        </div>
+<div class="kit-card">
+<div class="kit-img">🗿</div>
+<div class="kit-body">
+<h3>Escultura Inicial</h3>
+<ul>
+<li>2 arcillas</li>
+<li>2 plasticeras</li>
+<li>2 porcelanas frías</li>
+<li>Herramientas básicas</li>
+</ul>
+<div class="level">NIVEL: INICIAL</div>
+<div style="text-decoration:line-through;opacity:.6;">$220.000 COP</div>
+<div class="price">$180.000 COP / 55 USD</div>
+<a class="btn" href="#">Pedir por WhatsApp</a>
+</div>
+</div>
 
-        <div class="trust-card">
-          <div class="big">🎨</div>
-          Materiales testeados
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="kit-card">
+<div class="kit-img">📖</div>
+<div class="kit-body">
+<h3>Kit Manga Pro</h3>
+<ul>
+<li>Marcadores</li>
+<li>Lápices</li>
+<li>Rapidógrafo</li>
+<li>Sketchbook</li>
+<li>Guía de aprendizaje</li>
+</ul>
+<div class="level">NIVEL: INICIAL / MEDIO</div>
+<div style="text-decoration:line-through;opacity:.6;">$180.000 COP</div>
+<div class="price">$140.000 COP</div>
+<a class="btn" href="#">Pedir por WhatsApp</a>
+</div>
+</div>
 
-  <!-- TESTIMONIOS -->
-  <section class="testimonials" id="testimonios">
-    <div class="section-title">
-      <h2>Lo que dicen nuestros artistas</h2>
-      <p>La confianza vende más que cualquier brocha con ego.</p>
-    </div>
+</div>
+</section>
 
-    <div class="testimonials-grid">
-      <div class="testimonial">
-        <div class="photo">Foto alumno / trabajo</div>
-        <p><strong>“Por fin entendí qué comprar.”</strong></p>
-        <div class="stars">★★★★★</div>
-      </div>
-
-      <div class="testimonial">
-        <div class="photo">Foto alumno / trabajo</div>
-        <p><strong>“Me ahorré mucho dinero.”</strong></p>
-        <div class="stars">★★★★★</div>
-      </div>
-
-      <div class="testimonial">
-        <div class="photo">Foto alumno / trabajo</div>
-        <p><strong>“Todo llegó listo para empezar.”</strong></p>
-        <div class="stars">★★★★★</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- OFERTA -->
-  <section class="offer">
-    <div class="splash big drops yellow" style="left:-100px; bottom:30px;"></div>
-
-    <div class="offer-box">
-      <h2>Compra tu kit + agrega una clase personalizada</h2>
-      <p>
-        Lleva tus materiales y aprende a usarlos con una clase guiada por Arte Joven.
-      </p>
-      <a class="btn" href="https://wa.me/573015312268?text=Hola,%20quiero%20comprar%20un%20kit%20y%20agregar%20una%20clase%20personalizada" target="_blank">
-        Quiero kit + clase
-      </a>
-    </div>
-  </section>
-
-  <!-- CTA FINAL -->
-  <section class="final" id="contacto">
-    <div class="splash big drops blue" style="left:-120px; top:40px;"></div>
-    <div class="splash big drops orange" style="right:-110px; bottom:20px;"></div>
-
-    <h2>
-      Empieza hoy. <br>
-      Tu próximo dibujo comienza con los materiales correctos.
-    </h2>
-
-    <a class="btn" href="https://wa.me/573015312268?text=Hola,%20quiero%20pedir%20mi%20kit%20de%20Arte%20Joven" target="_blank">
-      🟢 Pedir mi kit
-    </a>
-  </section>
-
-  <footer>
-    Arte Joven Kits · Barranquilla · WhatsApp 3015312268
-  </footer>
+<footer>
+Arte Joven Kits · Barranquilla · WhatsApp 3015312268
+</footer>
 
 </body>
 </html>
